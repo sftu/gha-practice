@@ -1,0 +1,27 @@
+# Jenkins equivalent: a Jenkinsfile. One file here = one pipeline ("workflow").
+name: CI
+
+# Jenkins: triggers (webhook / pollSCM / "Build Now")
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:        # adds a "Run workflow" button, like "Build Now"
+
+jobs:
+  test:                     # Jenkins: roughly a stage, but each job gets its own fresh machine
+    runs-on: ubuntu-latest  # Jenkins: agent { label '...' }; here GitHub lends you a VM
+    steps:
+      - name: Checkout      # Jenkins: checkout scm (NOT automatic here)
+        uses: actions/checkout@v5
+
+      - name: Set up Node   # Jenkins: tools { nodejs '...' }
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Info          # Jenkins: env.BRANCH_NAME / env.BUILD_NUMBER
+        run: echo "Branch ${{ github.ref_name }}  Run ${{ github.run_number }}  Commit ${{ github.sha }}"
+
+      - name: Unit tests    # Jenkins: sh 'npm test'
+        run: npm test
