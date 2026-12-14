@@ -1,0 +1,26 @@
+name: Pipeline
+
+on:
+  pull_request:
+  workflow_dispatch:   # adds a run workflow button like build now
+
+env:
+  APP: hello-app
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      image_tag: ${{ steps.tag.outputs.image_tag }}
+    steps:
+        - uses: actions/checkout@v5
+        - name: Compute image tag
+          id: tag
+          run: echo "image_tag=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+  package:
+      runs-on: ubuntu-latest
+      needs: build
+      steps:
+        - name: Show what would be built
+          run: echo "Would build $APP:${{ needs.build.outputs.image_tag }}"
