@@ -1,0 +1,14 @@
+name: Pipeline
+
+on:
+  pull_request:
+  workflow_dispatch:   # adds a run workflow button like build now
+
+env:
+  APP: hello-app
+
+jobs:
+  build:
+  runs-on: ubuntu-latest
+  timeout-minutes: 15
+  outputs:
