@@ -1,6 +1,8 @@
 name: Pipeline
 
 on:
+  push:
+    branches: [main]
   pull_request:
   workflow_dispatch:   # adds a run workflow button like build now
 
@@ -21,6 +23,7 @@ jobs:
   package:
       runs-on: ubuntu-latest
       needs: build
+      if: github.ref == 'refs/heads/main'
       steps:
         - name: Show what would be built
           run: echo "Would build $APP:${{ needs.build.outputs.image_tag }}"
