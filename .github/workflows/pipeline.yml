@@ -33,4 +33,9 @@ jobs:
     environment: prod
     steps:
       - name: Deploy
-        run: echo "Would deploy $APP:${{ needs.build.outputs.image_tag }} to prod"
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          echo "Deploying $APP:${{ needs.build.outputs.image_tag }} to ${{ vars.DEPLOY_URL }}"
+          echo "Token is $DEPLOY_TOKEN"
+          echo "Token length is ${#DEPLOY_TOKEN}"
