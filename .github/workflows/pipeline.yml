@@ -27,3 +27,10 @@ jobs:
       steps:
         - name: Show what would be built
           run: echo "Would build $APP:${{ needs.build.outputs.image_tag }}"
+  deploy-prod:
+    runs-on: ubuntu-latest
+    needs: [build, package]
+    environment: prod
+    steps:
+      - name: Deploy
+        run: echo "Would deploy $APP:${{ needs.build.outputs.image_tag }} to prod"
