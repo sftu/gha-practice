@@ -39,3 +39,15 @@ jobs:
           echo "Deploying $APP:${{ needs.build.outputs.image_tag }} to ${{ vars.DEPLOY_URL }}"
           echo "Token is $DEPLOY_TOKEN"
           echo "Token length is ${#DEPLOY_TOKEN}"
+
+  compat:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --version && npm test
