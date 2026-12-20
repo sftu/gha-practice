@@ -32,5 +32,9 @@ jobs:
     if: github.ref == 'refs/heads/main'
     steps:
       - run: echo "Deploying ${{ needs.build.outputs.image_tag }}"
-      
-        
+  pr-check:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - run: echo "PR check"      
+   
